@@ -13,7 +13,11 @@ import {
   CalendarDays,
   GlassWater,
   ChefHat,
-  Heart
+  Heart,
+  CheckSquare,
+  Sparkles,
+  Paintbrush,
+  PartyPopper
 } from 'lucide-react';
 
 const App = () => {
@@ -107,7 +111,7 @@ const App = () => {
       ingredients: [
         `${Math.ceil(guests / 6)} lbs Frozen Sweet Corn`,
         "1/2 cup Mexican Crema",
-        "1/2 cup Cotija Cheese",
+        "1/2 cup Crumbled Cotija Cheese",
         "Tajin or Chili Powder",
       ],
       steps: [
@@ -115,6 +119,25 @@ const App = () => {
         "Stir in crema, cotija, and Tajin.",
         "Season with lime juice and cilantro.",
         "Keep warm for serving."
+      ]
+    },
+    extras: {
+      title: "The Extras & Garnishes",
+      color: "text-pink-600",
+      bullet: "bg-pink-600",
+      ingredients: [
+        "Red Onions + Apple Cider Vinegar",
+        "Chipotle in Adobo + Crema",
+        "Black Beans + Cumin + Garlic",
+        "Radishes, Cabbage, & Jalapeños",
+        "Limes & Fresh Cilantro"
+      ],
+      steps: [
+        "Pickled Onions: Slice red onions thin. Submerge in ACV with 1 tsp sugar/salt for 2+ hours.",
+        "Chipotle Crema: Blend 1 chipotle pepper with the crema bottle (for the smoky chicken).",
+        "Black Beans: Simmer canned beans with a splash of broth, garlic, and cumin.",
+        "Veggie Prep: Shred cabbage fine; slice radishes into matchsticks or thin rounds.",
+        "The Bar: Arrange cheese, salsas, and limes in small bowls at the end of the line."
       ]
     }
   };
@@ -125,42 +148,78 @@ const App = () => {
       items: [
         { name: "Lean Ground Beef", qty: `${meatPerType} lbs` },
         { name: "Chicken Breast/Thighs", qty: `${meatPerType} lbs` },
-        { name: "Pork Shoulder", qty: `${(parseFloat(meatPerType) + 0.5).toFixed(1)} lbs` }
+        { name: "Pork Shoulder (Butt)", qty: `${(parseFloat(meatPerType) + 0.5).toFixed(1)} lbs` }
       ]
     },
     {
       name: "Produce",
       items: [
         { name: "White Onions", qty: Math.ceil(guests / 5) },
-        { name: "Red Onions", qty: 2 },
+        { name: "Red Onions (for pickling)", qty: 2 },
         { name: "Heads of Garlic", qty: 3 },
-        { name: "Limes", qty: Math.ceil(guests / 1.1) },
-        { name: "Bunches Cilantro", qty: 4 },
+        { name: "Limes (Meat, Rice, Corn, Garnish)", qty: Math.ceil(guests / 1.1) },
+        { name: "Bunches Fresh Cilantro", qty: 4 },
         { name: "Large Avocados", qty: Math.ceil(guests / 3) },
-        { name: "Cabbage & Radishes", qty: "1 each" },
-        { name: "Roma Tomatoes", qty: 6 }
+        { name: "Head of Cabbage or Romaine", qty: 1 },
+        { name: "Bunch of Radishes", qty: 1 },
+        { name: "Roma Tomatoes", qty: 6 },
+        { name: "Fresh Jalapeños", qty: 2 }
       ]
     },
     {
-      name: "Chilled & Pantry",
+      name: "Dairy & Chilled",
       items: [
-        { name: "Salsa Verde & Roja", qty: "2 jars each" },
-        { name: "Cotija & Monterey Jack", qty: "2 cups each" },
+        { name: "Monterey Jack (Shredded)", qty: "1 lb" },
+        { name: "Cotija Cheese (Wedge)", qty: "2 cups" },
         { name: "Mexican Crema", qty: "1 bottle" },
-        { name: "Rice", qty: `${(guests / 5.5).toFixed(1)} cups` },
-        { name: "Tortillas", qty: Math.ceil(guests * 4.5) }
+        { name: "Butter (for rice)", qty: "1 stick" },
+        { name: "Chipotle Crema", qty: "1 container" }
+      ]
+    },
+    {
+      name: "Pantry & Freezer",
+      items: [
+        { name: "Frozen Sweet Corn", qty: `${Math.ceil(guests / 6)} lbs` },
+        { name: "Rice (Basmati/Long Grain)", qty: `${(guests / 5.5).toFixed(1)} cups` },
+        { name: "Salsa Verde", qty: "2 Large Jars" },
+        { name: "Salsa Roja", qty: "2 Jars" },
+        { name: "Chipotle in Adobo", qty: "1 can" },
+        { name: "Beef Broth", qty: "1 small carton" },
+        { name: "Chicken Broth", qty: "1-2 cartons" },
+        { name: "Black Beans", qty: "3 cans" },
+        { name: "Apple Cider Vinegar", qty: "1 bottle" },
+        { name: "Honey", qty: "1 small bottle" }
+      ]
+    },
+    {
+      name: "Bakery & Supplies",
+      items: [
+        { name: "Tortillas (Street Taco size)", qty: Math.ceil(guests * 4.5) },
+        { name: "Tortilla Chips", qty: "3-4 Large Bags" },
+        { name: "Bags of Ice", qty: "3 Large" },
+        { name: "Beverages (Water/Soda/Beer)", qty: "Stocked" },
+        { name: "Sturdy Plates & Napkins", qty: "1 pack" },
+        { name: "Serving Utensils", qty: "6-8 total" },
+        { name: "Balloon Arch Kit & Pump", qty: "1 kit" }
       ]
     }
   ];
 
-  const prepItinerary = [
-    { time: "9:00 AM", task: "Grocery Run & Final Supplies Check", icon: ShoppingBasket },
+  const prepNightBefore = [
+    { time: "7:00 PM", task: "Assemble Balloon Arch & Hang", icon: PartyPopper },
+    { time: "8:00 PM", task: "Set up the 'Whitney Trivia'", icon: Trophy },
+    { time: "8:30 PM", task: "Table Layout: Runners, napkins, and serving dishes in place", icon: Paintbrush },
+    { time: "9:00 PM", task: "Clear & Wipe all surfaces; Clean slow cookers", icon: Sparkles }
+  ];
+
+  const prepDayOf = [
+    { time: "9:00 AM", task: "Final Grocery Run (Freshness check)", icon: ShoppingBasket },
     { time: "10:00 AM", task: "Start Salsa Verde Pork on LOW (8-10 hour cook)", icon: Clock },
-    { time: "1:00 PM", task: "Prep Cold Bar: Slice radishes, cabbage, & make Pickled Red Onions", icon: Utensils },
+    { time: "1:00 PM", task: "Prep Cold Bar: Slice veggies, Pickled Onions, & Chipotle Crema", icon: Utensils },
     { time: "2:00 PM", task: "Start Chipotle Chicken on LOW (5-6 hour cook)", icon: Clock },
-    { time: "4:30 PM", task: "Brown the Beef and Cook the Cilantro Lime Rice", icon: Flame },
-    { time: "5:00 PM", task: "Char the Corn and mix Esquites; Keep warm in slow cooker", icon: Utensils },
-    { time: "5:30 PM", task: "Set up Taco Bar, ice the drinks, and test the music playlist", icon: Music }
+    { time: "4:30 PM", task: "Brown Beef, Cook Rice, & Simmer Black Beans", icon: Flame },
+    { time: "5:00 PM", task: "Char Corn & mix Esquites; Prep Guacamole", icon: Utensils },
+    { time: "5:30 PM", task: "Ice the Drinks & Start the Party Playlist", icon: Music }
   ];
 
   const partyItinerary = [
@@ -178,7 +237,7 @@ const App = () => {
           Whitney's Birthday Bash
         </div>
         <h1 className="text-4xl md:text-5xl font-black mb-2 tracking-tight text-slate-900">Celebration Hub</h1>
-        <p className="text-slate-500 text-lg font-medium italic">Everything for the perfect {guests}-person party</p>
+        <p className="text-slate-500 text-lg font-medium italic">Planning for {guests} guests</p>
       </header>
 
       {/* Navigation */}
@@ -207,37 +266,67 @@ const App = () => {
       <main className="max-w-6xl mx-auto pb-24">
         {activeTab === 'itinerary' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            {/* Prep Itinerary */}
-            <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="p-3 bg-indigo-50 rounded-2xl text-indigo-600">
-                  <ChefHat size={24} />
+            {/* Prep Section */}
+            <div className="space-y-6">
+              <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm">
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="p-3 bg-indigo-50 rounded-2xl text-indigo-600">
+                    <Paintbrush size={24} />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-black text-slate-800">Pre-Party Prep</h3>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">The Night Before</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-xl font-black text-slate-800">Prep Timeline</h3>
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">The Day Of</p>
+                <div className="space-y-6">
+                  {prepNightBefore.map((step, i) => (
+                    <div key={i} className="flex gap-4 group">
+                      <div className="flex flex-col items-center">
+                        <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:text-indigo-500 transition-colors">
+                          <step.icon size={20} />
+                        </div>
+                        {i !== prepNightBefore.length - 1 && <div className="w-px h-full bg-slate-100 my-2" />}
+                      </div>
+                      <div className="pb-4">
+                        <p className="text-xs font-black text-indigo-500 uppercase mb-1">{step.time}</p>
+                        <p className="text-sm font-bold text-slate-700 leading-tight">{step.task}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-              <div className="space-y-6">
-                {prepItinerary.map((step, i) => (
-                  <div key={i} className="flex gap-4 group">
-                    <div className="flex flex-col items-center">
-                      <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:text-indigo-500 transition-colors">
-                        <step.icon size={20} />
-                      </div>
-                      {i !== prepItinerary.length - 1 && <div className="w-px h-full bg-slate-100 my-2" />}
-                    </div>
-                    <div className="pb-4">
-                      <p className="text-xs font-black text-indigo-500 uppercase mb-1">{step.time}</p>
-                      <p className="text-sm font-bold text-slate-700 leading-tight">{step.task}</p>
-                    </div>
+
+              <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm">
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="p-3 bg-orange-50 rounded-2xl text-orange-600">
+                    <ChefHat size={24} />
                   </div>
-                ))}
+                  <div>
+                    <h3 className="text-xl font-black text-slate-800">Kitchen Prep</h3>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Party Day</p>
+                  </div>
+                </div>
+                <div className="space-y-6">
+                  {prepDayOf.map((step, i) => (
+                    <div key={i} className="flex gap-4 group">
+                      <div className="flex flex-col items-center">
+                        <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:text-orange-500 transition-colors">
+                          <step.icon size={20} />
+                        </div>
+                        {i !== prepDayOf.length - 1 && <div className="w-px h-full bg-slate-100 my-2" />}
+                      </div>
+                      <div className="pb-4">
+                        <p className="text-xs font-black text-orange-500 uppercase mb-1">{step.time}</p>
+                        <p className="text-sm font-bold text-slate-700 leading-tight">{step.task}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Event Night Itinerary */}
-            <div className="bg-slate-900 p-8 rounded-[32px] text-white shadow-xl relative overflow-hidden">
+            <div className="bg-slate-900 p-8 rounded-[32px] text-white shadow-xl h-fit relative overflow-hidden">
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-8">
                   <div className="p-3 bg-pink-500/20 rounded-2xl text-pink-400">
@@ -261,7 +350,6 @@ const App = () => {
                         <p className="text-xs font-black text-pink-400 uppercase mb-1">{event.time}</p>
                         <p className="text-lg font-black text-white leading-tight mb-1">{event.task}</p>
                         <p className="text-xs text-white/50 font-medium leading-relaxed">{event.desc}</p>
-
                       </div>
                     </div>
                   ))}
@@ -279,11 +367,13 @@ const App = () => {
             {Object.entries(recipes).map(([key, recipe]) => (
               <div key={key} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col hover:border-pink-100 transition-all">
                 <h3 className={`text-xl font-black mb-4 ${recipe.color} flex items-center gap-2`}>
-                  <div className={`w-2 h-2 ${recipe.bullet} rounded-full`} />
+                  {key === 'extras' ? <Sparkles size={18} /> : <div className={`w-2 h-2 ${recipe.bullet} rounded-full`} />}
                   {recipe.title}
                 </h3>
                 <div className="mb-6 flex-grow">
-                  <h4 className="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-widest">Ingredients</h4>
+                  <h4 className="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-widest">
+                    {key === 'extras' ? 'Key Items Used' : 'Ingredients'}
+                  </h4>
                   <ul className="space-y-2">
                     {recipe.ingredients.map((ing, i) => (
                       <li key={i} className="text-slate-700 text-sm flex items-start gap-2 leading-tight">
@@ -293,7 +383,7 @@ const App = () => {
                   </ul>
                 </div>
                 <div className="pt-4 border-t border-slate-50">
-                  <h4 className="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-widest">Steps</h4>
+                  <h4 className="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-widest">Steps / Prep</h4>
                   <ol className="space-y-3">
                     {recipe.steps.map((step, i) => (
                       <li key={i} className="text-slate-600 text-xs leading-relaxed flex gap-2">
@@ -316,6 +406,10 @@ const App = () => {
                   <h3 className="text-2xl font-black">Shopping List</h3>
                   <p className="text-slate-500 text-sm font-medium">Scaled for {guests} guests</p>
                 </div>
+                <div className="bg-green-50 text-green-700 px-5 py-2 rounded-2xl text-xs font-black flex items-center gap-2 border border-green-100">
+                  <CheckSquare size={16} />
+                  {Object.values(checkedItems).filter(Boolean).length} / {shoppingCategories.reduce((acc, cat) => acc + cat.items.length, 0)} ITEMS
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
@@ -329,7 +423,7 @@ const App = () => {
                         const itemId = `${category.name}-${item.name}`;
                         return (
                           <div key={itemId} className="flex items-start gap-3 cursor-pointer group" onClick={() => toggleCheck(itemId)}>
-                            <div className={`w-5 h-5 mt-0.5 rounded-lg border-2 flex items-center justify-center transition-all shrink-0 ${checkedItems[itemId] ? 'bg-pink-500 border-pink-500' : 'border-slate-200 group-hover:border-pink-300'}`}>
+                            <div className={`w-5 h-5 mt-0.5 rounded-lg border-2 flex items-center justify-center transition-all shrink-0 ${checkedItems[itemId] ? 'bg-indigo-500 border-indigo-500' : 'border-slate-200 group-hover:border-indigo-300'}`}>
                               {checkedItems[itemId] && <CheckCircle2 size={12} className="text-white" />}
                             </div>
                             <div className="flex flex-col leading-tight">
@@ -337,8 +431,8 @@ const App = () => {
                                 {item.name}
                               </span>
                               {!checkedItems[itemId] && (
-                                <span className="text-[10px] text-pink-500 font-bold uppercase tracking-tighter">
-                                  {item.qty}
+                                <span className="text-[10px] text-indigo-500 font-bold uppercase tracking-tighter">
+                                  Need: {item.qty}
                                 </span>
                               )}
                             </div>
@@ -371,7 +465,7 @@ const App = () => {
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-center">
           <Utensils className="text-slate-400 mb-2" size={24} />
           <span className="text-slate-400 text-xs font-black uppercase tracking-widest">Recipes Ready</span>
-          <span className="text-2xl font-black mt-1">5 Components</span>
+          <span className="text-2xl font-black mt-1">6 Components</span>
         </div>
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-center">
           <Heart className="text-pink-400 mb-2" size={24} />
